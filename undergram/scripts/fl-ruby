@@ -1,0 +1,5 @@
+#!/bin/bash
+# Run a ruby script with fastlane's gems (spaceship) from the Homebrew fastlane install.
+FL=$(ls -d /opt/homebrew/Cellar/fastlane/*/libexec | tail -1)
+export GEM_HOME="${HOME}/.local/share/fastlane/4.0.0" GEM_PATH="${HOME}/.local/share/fastlane/4.0.0:$FL"
+exec /opt/homebrew/opt/ruby/bin/ruby "$@"

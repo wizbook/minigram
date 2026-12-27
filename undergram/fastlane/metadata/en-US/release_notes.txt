@@ -1,0 +1,1 @@
+Follows the latest Telegram release. Still no News tab.

@@ -1,0 +1,19 @@
+Undergram is an unofficial client for Telegram. It uses the Telegram API and is part of the Telegram ecosystem. It is not made by, affiliated with or endorsed by Telegram.
+
+It is Telegram's own open-source iOS app with one thing taken out: the News tab and its recommended feed. The tab bar goes back to Contacts, Chats and Settings. Nothing is recommended to you, and nothing pulls you away from the people you came to talk to.
+
+Everything else works as you know it:
+- Your chats, groups, channels and saved messages
+- Voice and video calls
+- Secret chats with end-to-end encryption
+- Stickers, media, files and folders
+
+Sign in with your Telegram phone number. Your chats sync from Telegram's cloud.
+
+Privacy:
+- Wizbook collects nothing. No Wizbook servers, no analytics, no ads, no tracking.
+- Your data goes directly between your iPhone and Telegram's servers, under Telegram's privacy policy.
+
+Undergram follows Telegram's releases, so new features arrive with each update, minus the feed.
+
+Free. Open source under GPLv2: github.com/wizbook/undergram
