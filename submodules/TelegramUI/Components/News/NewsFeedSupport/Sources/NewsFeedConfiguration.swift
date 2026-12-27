@@ -3,6 +3,9 @@ import TelegramCore
 
 public let newsFeedAppConfigurationKey = "news_feed"
 
+/// Undergram: the one product switch. Upstream NewsFeedSupportTests expect News on; Undergram does not run them.
+public let undergramHidesNews = true
+
 /// Who may use the feed, as the app config's `news_feed` says. The server applies the same rule to every `feed.*`
 /// method: `premium` answers `PREMIUM_ACCOUNT_REQUIRED` to an account without Telegram Premium, `disabled` answers
 /// `ACCESS_DENIED`.
@@ -37,6 +40,10 @@ public func newsFeedAccess(appConfiguration: AppConfiguration) -> NewsFeedAccess
 /// `premium` with Telegram Premium, `disabled` never, and never without a known `news_feed` (missing, another type, an
 /// unknown string). `apiIsAvailable` is a parameter only so tests can pin the app-config rule in either build.
 public func isNewsFeedEnabled(appConfiguration: AppConfiguration, isPremium: Bool, apiIsAvailable: Bool = newsFeedApiIsAvailable) -> Bool {
+    // Undergram: News is never shown (no tab, no Add to News); Contacts keeps its tab.
+    guard !undergramHidesNews else {
+        return false
+    }
     guard apiIsAvailable else {
         return false
     }
