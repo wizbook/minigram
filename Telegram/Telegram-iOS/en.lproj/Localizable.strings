@@ -402,7 +402,7 @@
 "Date.ChatDateHeaderYear" = "%1$@ %2$@, %3$@";
 
 // Tour
-"Tour.Title1" = "Undergram";
+"Tour.Title1" = "Minigram";
 "Tour.Text1" = "An unofficial **Telegram** client.\nYour chats, minus the noise.";
 
 "Tour.Title2" = "Fast";
