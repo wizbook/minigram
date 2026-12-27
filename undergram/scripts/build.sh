@@ -11,7 +11,10 @@ if [ "$MODE" = sim ]; then
   python3 undergram/scripts/fake-profiles.py "$ROOT" "$CFG/fake-profiles/profiles" >/dev/null
   SIGN="$CFG/fake-profiles"; CONF=release_sim_arm64; EXTRA=()
 else
-  SIGN="$CFG/codesigning"; CONF=release_arm64; EXTRA=(--ipa --outputBuildArtifactsPath "$HOME/.cache/undergram/artifacts")
+  # headless signing: the dedicated keychain (password in ~/.config/undergram/signing), never the login one
+  security unlock-keychain -p "$(cat "$CFG/signing/keychain-pass")" ~/Library/Keychains/undergram.keychain-db
+  security set-keychain-settings ~/Library/Keychains/undergram.keychain-db
+  SIGN="$CFG/codesigning"; CONF=release_arm64; EXTRA=(--outputBuildArtifactsPath "$HOME/.cache/undergram/artifacts")
 fi
 python3 build-system/Make/Make.py --bazel ~/.local/bin/bazel-9.2.0 --overrideXcodeVersion \
   --cacheDir ~/.cache/undergram/bazel-cache build \

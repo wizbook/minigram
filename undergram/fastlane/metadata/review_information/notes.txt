@@ -1,4 +1,4 @@
-Undergram is an unofficial Telegram client built from Telegram's open-source iOS app (GPLv2, github.com/TelegramMessenger/Telegram-iOS). Source: github.com/wizbook/undergram.
+Minigram is an unofficial Telegram client built from Telegram's open-source iOS app (GPLv2, github.com/TelegramMessenger/Telegram-iOS). Source: github.com/wizbook/minigram.
 
 Its own api_id comes from my.telegram.org, and it complies with the Telegram API Terms of Service: the name does not include "Telegram", the Telegram logo is not used, and the description discloses that it uses the Telegram API.
 
