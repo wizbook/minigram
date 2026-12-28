@@ -74,6 +74,9 @@ private class DetailsChatPlaceholderNode: ASDisplayNode, NavigationDetailsPlaceh
     }
 }
 
+/// Minigram: the tab bar is Chats and Settings; Contacts opens from compose and Calls from Settings.
+private let minigramChatsAndSettingsOnly = true
+
 public final class TelegramRootController: NavigationController, TelegramRootControllerInterface {
     private let context: AccountContext
     
@@ -228,11 +231,11 @@ public final class TelegramRootController: NavigationController, TelegramRootCon
         contactsController.switchToChatsController = {  [weak self] in
             self?.openChatsController(activateSearch: false)
         }
-        if !showNewsTab {
+        if !showNewsTab && !minigramChatsAndSettingsOnly {
             controllers.append(contactsController)
         }
         
-        if showCallsTab {
+        if showCallsTab && !minigramChatsAndSettingsOnly {
             controllers.append(callListController)
         }
         if showNewsTab {
@@ -286,10 +289,10 @@ public final class TelegramRootController: NavigationController, TelegramRootCon
             return
         }
         var controllers: [ViewController] = []
-        if !showNewsTab {
+        if !showNewsTab && !minigramChatsAndSettingsOnly {
             controllers.append(self.contactsController!)
         }
-        if showCallsTab {
+        if showCallsTab && !minigramChatsAndSettingsOnly {
             controllers.append(self.callListController!)
         }
         if showNewsTab, let newsController = self.newsController {
