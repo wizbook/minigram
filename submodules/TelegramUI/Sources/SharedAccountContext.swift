@@ -1961,7 +1961,16 @@ public final class SharedAccountContextImpl: SharedAccountContext {
             return true
         })
         
-        let updatedApsToken = self.apsNotificationToken |> distinctUntilChanged(isEqual: { $0 == $1 })
+        // Minigram: Telegram pushes third-party apps only through FCM, so the relay trades the APNs token for an FCM
+        // token (`minigramFcmToken`); that is what Telegram registers, as `.fcm`.
+        let updatedApsToken = self.apsNotificationToken
+        |> distinctUntilChanged(isEqual: { $0 == $1 })
+        |> mapToSignal { token -> Signal<Data?, NoError> in
+            guard let token else {
+                return .single(nil)
+            }
+            return minigramFcmToken(apnsToken: token, sandbox: sandbox) |> map(Optional.init)
+        }
         self.registeredNotificationTokensDisposable.set((combineLatest(
             queue: .mainQueue(),
             settings,
@@ -1999,7 +2008,7 @@ public final class SharedAccountContextImpl: SharedAccountContext {
                 
                 if !activeProductionUserIds.contains(account.account.peerId.id) && !activeTestingUserIds.contains(account.account.peerId.id) {
                     if let apsNotificationToken {
-                        appliedAps = account.engine.accountData.unregisterNotificationToken(token: apsNotificationToken, type: .aps(encrypt: false), otherAccountUserIds: (account.account.testingEnvironment ? allTestingUserIds : allProductionUserIds).filter({ $0 != account.account.peerId.id }))
+                        appliedAps = account.engine.accountData.unregisterNotificationToken(token: apsNotificationToken, type: .fcm, otherAccountUserIds: (account.account.testingEnvironment ? allTestingUserIds : allProductionUserIds).filter({ $0 != account.account.peerId.id }))
                         |> map { _ -> Bool in
                         }
                         |> then(.single(true))
@@ -2017,7 +2026,7 @@ public final class SharedAccountContextImpl: SharedAccountContext {
                     }
                 } else {
                     if let apsNotificationToken {
-                        appliedAps = account.engine.accountData.registerNotificationToken(token: apsNotificationToken, type: .aps(encrypt: true), sandbox: sandbox, otherAccountUserIds: (account.account.testingEnvironment ? activeTestingUserIds : activeProductionUserIds).filter({ $0 != account.account.peerId.id }), excludeMutedChats: !settings.includeMuted)
+                        appliedAps = account.engine.accountData.registerNotificationToken(token: apsNotificationToken, type: .fcm, sandbox: sandbox, otherAccountUserIds: (account.account.testingEnvironment ? activeTestingUserIds : activeProductionUserIds).filter({ $0 != account.account.peerId.id }), excludeMutedChats: !settings.includeMuted)
                     } else {
                         appliedAps = .single(true)
                     }
@@ -5774,4 +5783,28 @@ private func makeChatMessageFeedItemTheme(_ theme: PresentationTheme) -> Present
         outgoing: theme.chat.message.outgoing.withUpdated(actionButtonsTextColor: buttonText)
     )
     return theme.withUpdated(chat: theme.chat.withUpdated(message: message))
+}
+
+/// Minigram: the relay (`undergram/relay/`) answers an APNs device token with an FCM token whose pushes it forwards to
+/// APNs unread (`p` stays encrypted with this device's notification key). Retries until the relay answers.
+private func minigramFcmToken(apnsToken: Data, sandbox: Bool) -> Signal<Data, NoError> {
+    return Signal<Data, Void> { subscriber in
+        var request = URLRequest(url: URL(string: "https://n4.wizbook.com/register")!)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.httpBody = try? JSONSerialization.data(withJSONObject: ["apns": hexString(apnsToken), "sandbox": sandbox])
+        let task = URLSession.shared.dataTask(with: request, completionHandler: { data, _, _ in
+            if let data, let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any], let fcm = json["fcm"] as? String, let token = fcm.data(using: .utf8) {
+                subscriber.putNext(token)
+                subscriber.putCompletion()
+            } else {
+                subscriber.putError(Void())
+            }
+        })
+        task.resume()
+        return ActionDisposable {
+            task.cancel()
+        }
+    }
+    |> retry(2.0, maxDelay: 120.0, onQueue: .mainQueue())
 }
