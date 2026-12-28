@@ -16,3 +16,4 @@ Telegram-iOS minus the News tab. App Store name Undergram, bundle `ai.wizbook.un
 - `tgcalls` uses a relative submodule URL; forks must point it at TelegramMessenger/tgcalls. (2026-12-27)
 - `wallet-engine` needs git-lfs, and Metal shaders need `xcodebuild -downloadComponent MetalToolchain`. (2026-12-27)
 - The ASC API has no app groups endpoint; `provision.rb` needs an Apple ID session. (2026-12-27)
+- my.telegram.org shows APNs cert slots only for apps created as iOS; others get FCM/WNS only. (2026-12-27, wizphonecheck api_id)
