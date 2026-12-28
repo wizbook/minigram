@@ -4,4 +4,6 @@ Its own api_id comes from my.telegram.org, and it complies with the Telegram API
 
 The change from the official app removes the News tab and its recommended feed, for a quieter, chat-first experience.
 
+Push notifications: Telegram delivers third-party clients' pushes through FCM, so a Wizbook relay forwards them to APNs. Payloads stay encrypted with the device's notification key; the Notification Service extension decrypts them on device.
+
 Sign-in uses a Telegram phone number. For review, Telegram's test environment or a reviewer phone number can be provided on request: support@wizbook.com.

@@ -11,8 +11,9 @@ Everything else works as you know it:
 Sign in with your Telegram phone number. Your chats sync from Telegram's cloud.
 
 Privacy:
-- Wizbook collects nothing. No Wizbook servers, no analytics, no ads, no tracking.
-- Your data goes directly between your iPhone and Telegram's servers, under Telegram's privacy policy.
+- No analytics, no ads, no tracking.
+- Your chats go directly between your iPhone and Telegram's servers, under Telegram's privacy policy.
+- Notifications reach you through a small Wizbook relay that only ever sees them encrypted.
 
 Minigram follows Telegram's releases, so new features arrive with each update, minus the feed.
 
