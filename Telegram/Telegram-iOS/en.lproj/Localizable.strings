@@ -403,7 +403,7 @@
 
 // Tour
 "Tour.Title1" = "Minigram";
-"Tour.Text1" = "An unofficial **Telegram** client.\nYour chats, minus the noise.";
+"Tour.Text1" = "An unofficial **Telegram** client.\nNo news is good news.";
 
 "Tour.Title2" = "Fast";
 "Tour.Text2" = "**Telegram** delivers messages\nfaster than any other application.";
