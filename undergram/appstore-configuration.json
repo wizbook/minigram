@@ -1,0 +1,13 @@
+{
+  "bundle_id": "ai.wizbook.undergram",
+  "api_id": "31337150",
+  "api_hash": "2f6100df55cb91c1a6535961b21bef2c",
+  "team_id": "L684KXDTQZ",
+  "is_internal_build": "false",
+  "is_appstore_build": "true",
+  "appstore_id": "0",
+  "app_specific_url_scheme": "undergram",
+  "premium_iap_product_id": "",
+  "enable_siri": false,
+  "enable_icloud": false
+}

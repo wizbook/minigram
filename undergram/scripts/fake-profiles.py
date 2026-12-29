@@ -1,7 +1,7 @@
-"""Simulator-only: rewrite the repo's fake profiles for our team/bundle and CMS-sign them with its SelfSigned.p12."""
+"""Simulator and verify builds: rewrite the repo's fake profiles for our team/bundle and CMS-sign them with its SelfSigned.p12."""
 import plistlib, subprocess, sys, os, tempfile, json
 repo, out = sys.argv[1], sys.argv[2]
-cfg = json.load(open(os.path.expanduser('~/.config/undergram/configuration.json')))
+cfg = json.load(open(f'{repo}/undergram/appstore-configuration.json'))
 team, bid = cfg['team_id'], cfg['bundle_id']
 src = f'{repo}/build-system/fake-codesigning'
 os.makedirs(out, exist_ok=True)
