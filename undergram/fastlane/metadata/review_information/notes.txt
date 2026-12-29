@@ -6,4 +6,4 @@ The change from the official app removes the News tab and its recommended feed, 
 
 Push notifications: Telegram sends them directly through APNs with this app's push certificate. Payloads are encrypted with the device's notification key, and the Notification Service extension decrypts them on device.
 
-Sign-in uses a Telegram phone number. For review, Telegram's test environment or a reviewer phone number can be provided on request: support@wizbook.com.
+Sign-in uses a Telegram phone number. Demo account: the phone number in the sign-in fields. Telegram sends the login code to that account's other session; email paul@wizbook.ai and we reply with the code within minutes.
