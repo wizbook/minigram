@@ -15,7 +15,7 @@ if [ "$MODE" = sim ]; then
   SIGN="$CFG/fake-profiles"; CONF=release_sim_arm64; EXTRA=()
 elif [ "$MODE" = verify ]; then
   V=~/.cache/undergram/verify; rm -rf "$V/signing" "$V/artifacts"; mkdir -p "$V"  # FRESH=1 to also drop cache + bazel root
-  [ "${FRESH:-0}" = 1 ] && rm -rf "$V"/bazel-cache "$V"/bazel-root && mkdir -p "$V"
+  [ "${FRESH:-0}" = 1 ] && { chmod -R u+w "$V" 2>/dev/null; rm -rf "$V"; mkdir -p "$V"; }
   python3 undergram/scripts/fake-profiles.py "$ROOT" "$V/signing/profiles" >/dev/null
   cp -R build-system/fake-codesigning/certs "$V/signing/certs"
   # the fake profiles name build-system/fake-codesigning's self-signed identity: put it in a throwaway keychain
@@ -25,7 +25,7 @@ elif [ "$MODE" = verify ]; then
   security set-key-partition-list -S apple-tool:,apple: -k fake "$KC" >/dev/null
   security list-keychains -d user -s "$KC" $(security list-keychains -d user | tr -d '"')
   trap 'security delete-keychain "$KC" 2>/dev/null' EXIT
-  SIGN="$V/signing"; CONF=release_arm64; CACHE="$V/bazel-cache"; ROOTARG=(--bazelUserRoot "$V/bazel-root")
+  SIGN="$V/signing"; CONF=release_arm64; CACHE=""; ROOTARG=(--bazelUserRoot "$V/bazel-root")  # no disk cache: from scratch, half the disk
   EXTRA=(--outputBuildArtifactsPath "$V/artifacts")
 else
   # headless signing: the dedicated keychain (password in ~/.config/undergram/signing), never the login one
@@ -34,6 +34,6 @@ else
   SIGN="$CFG/codesigning"; CONF=release_arm64; EXTRA=(--outputBuildArtifactsPath "$HOME/.cache/undergram/artifacts")
 fi
 python3 build-system/Make/Make.py --bazel ~/.local/bin/bazel-9.2.0 --overrideXcodeVersion \
-  --cacheDir "$CACHE" ${ROOTARG[@]+"${ROOTARG[@]}"} build \
+  ${CACHE:+--cacheDir "$CACHE"} ${ROOTARG[@]+"${ROOTARG[@]}"} build \
   --configurationPath "$CONFIG" --codesigningInformationPath "$SIGN" \
   --configuration "$CONF" --buildNumber "$BN" ${EXTRA[@]+"${EXTRA[@]}"}
