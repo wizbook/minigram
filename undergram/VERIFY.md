@@ -10,9 +10,9 @@ Minigram is reproducible the same way Telegram for iOS is (core.telegram.org/rep
 ## Build
 ```
 git clone --recursive https://github.com/wizbook/minigram && cd minigram
-git checkout minigram-<version>-<build>        # e.g. minigram-13.5-11
+git checkout minigram-<version>-<build>        # e.g. minigram-13.5-13
 git lfs pull
-undergram/scripts/build.sh verify <build>      # e.g. 11
+FRESH=1 undergram/scripts/build.sh verify <build>   # e.g. 13
 ```
 `verify` builds `release_arm64` from scratch, with a fresh cache, self-signed fake profiles and the public `undergram/appstore-configuration.json`. The IPA lands in `~/.cache/undergram/verify/artifacts/Telegram.ipa`.
 
@@ -22,6 +22,9 @@ python3 tools/ipadiff.py ~/.cache/undergram/verify/artifacts/Telegram.ipa <decry
 ```
 "Equal" means the binary Apple ships was built from this tag.
 
+## Why paths matter
+Third-party CMake builds (SVT-AV1, td, ffmpeg) used to bake the absolute bazel output path, which holds the builder's user name, into `__FILE__` strings. Their build scripts now pass `-ffile-prefix-map`, so any checkout path gives the same binary.
+
 ## What can't be checked (same as Telegram)
 - Code signatures, which ipadiff ignores.
 - App extensions that Apple encrypts (Share, Widget, Notification, Siri), unless you decrypt them too.
@@ -30,4 +33,4 @@ python3 tools/ipadiff.py ~/.cache/undergram/verify/artifacts/Telegram.ipa <decry
 ## Release receipts
 | Tag | Build | Rebuild vs uploaded IPA |
 |---|---|---|
-| minigram-13.5-11 | 11 | pending |
+| minigram-13.5-13 | 13 | IPAs are equal (2026-12-29: fresh bazel root, no cache, fake signing, vs the IPA uploaded to App Store Connect) |
