@@ -13,7 +13,7 @@ Sign in with your Telegram phone number. Your chats sync from Telegram's cloud.
 Privacy:
 - No analytics, no ads, no tracking.
 - Your chats go directly between your iPhone and Telegram's servers, under Telegram's privacy policy.
-- Notifications reach you through a small Wizbook relay that only ever sees them encrypted.
+- Notifications come from Telegram through Apple, encrypted end to end to your iPhone. Wizbook runs no servers.
 
 Minigram follows Telegram's releases, so new features arrive with each update, minus the feed.
 
