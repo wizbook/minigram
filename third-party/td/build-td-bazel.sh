@@ -2,6 +2,7 @@
 
 set -e
 set -x
+EXECROOT=$(pwd -P)  # reproducible builds: mapped out of __FILE__ strings below
 
 ARCH="$1"
 
@@ -42,6 +43,7 @@ else
   echo "Unsupported architecture $ARCH"
   exit 1
 fi
+export CFLAGS="$CFLAGS -ffile-prefix-map=$EXECROOT=."
 export CXXFLAGS="$CFLAGS"
 
 # Common build steps

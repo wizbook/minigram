@@ -1,6 +1,7 @@
 #!/bin/bash
 
 set -x
+EXECROOT=$(pwd -P)
 
 RAW_ARCHS="$2"
 ARCHS=""
@@ -57,7 +58,8 @@ CONFIGURE_FLAGS="--enable-cross-compile --disable-programs \
 
 #vorbis
 
-EXTRA_CFLAGS="-DCONFIG_SAFE_BITSTREAM_READER=1"
+# Reproducible builds: map the bazel execroot (it holds the user and output root) out of __FILE__ strings.
+EXTRA_CFLAGS="-DCONFIG_SAFE_BITSTREAM_READER=1 -ffile-prefix-map=$EXECROOT=."
 
 if [ "$1" = "debug" ];
 then
