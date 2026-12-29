@@ -2,7 +2,7 @@ Minigram is an unofficial Telegram client built from Telegram's open-source iOS 
 
 Its own api_id comes from my.telegram.org, and it complies with the Telegram API Terms of Service: the name does not include "Telegram", the Telegram logo is not used, and the description discloses that it uses the Telegram API.
 
-The change from the official app removes the News tab and its recommended feed, for a quieter, chat-first experience.
+The changes from the official app: the News tab and its recommended feed are removed, and the tab bar shows only Chats and Settings (contacts and recent calls stay reachable inside the app), for a quieter, chat-first experience.
 
 Push notifications: Telegram sends them directly through APNs with this app's push certificate. Payloads are encrypted with the device's notification key, and the Notification Service extension decrypts them on device.
 
