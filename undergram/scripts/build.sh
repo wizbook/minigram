@@ -14,9 +14,17 @@ if [ "$MODE" = sim ]; then
   python3 undergram/scripts/fake-profiles.py "$ROOT" "$CFG/fake-profiles/profiles" >/dev/null
   SIGN="$CFG/fake-profiles"; CONF=release_sim_arm64; EXTRA=()
 elif [ "$MODE" = verify ]; then
-  V=~/.cache/undergram/verify; rm -rf "$V"; mkdir -p "$V"
+  V=~/.cache/undergram/verify; rm -rf "$V/signing" "$V/artifacts"; mkdir -p "$V"  # FRESH=1 to also drop cache + bazel root
+  [ "${FRESH:-0}" = 1 ] && rm -rf "$V"/bazel-cache "$V"/bazel-root && mkdir -p "$V"
   python3 undergram/scripts/fake-profiles.py "$ROOT" "$V/signing/profiles" >/dev/null
   cp -R build-system/fake-codesigning/certs "$V/signing/certs"
+  # the fake profiles name build-system/fake-codesigning's self-signed identity: put it in a throwaway keychain
+  KC="$V/fake.keychain-db"; security create-keychain -p fake "$KC"; security unlock-keychain -p fake "$KC"
+  security set-keychain-settings "$KC"
+  security import build-system/fake-codesigning/certs/SelfSigned.p12 -k "$KC" -P "" -T /usr/bin/codesign >/dev/null
+  security set-key-partition-list -S apple-tool:,apple: -k fake "$KC" >/dev/null
+  security list-keychains -d user -s "$KC" $(security list-keychains -d user | tr -d '"')
+  trap 'security delete-keychain "$KC" 2>/dev/null' EXIT
   SIGN="$V/signing"; CONF=release_arm64; CACHE="$V/bazel-cache"; ROOTARG=(--bazelUserRoot "$V/bazel-root")
   EXTRA=(--outputBuildArtifactsPath "$V/artifacts")
 else

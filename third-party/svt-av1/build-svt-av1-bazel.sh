@@ -7,6 +7,8 @@ set -ex
 ARCH="$1"
 SOURCE_DIR=$(cd "$2"; pwd -P)
 BUILD_DIR=$(echo "$(cd "$(dirname "$3")"; pwd -P)/$(basename "$3")")
+# Reproducible builds: no absolute build path (it holds the user and bazel root) may reach __FILE__ strings.
+REPRO="-ffile-prefix-map=$SOURCE_DIR=SVT-AV1 -ffile-prefix-map=$BUILD_DIR=build"
 
 # Release in every Bazel configuration: an unoptimised encoder cannot keep up in real time.
 COMMON_ARGS="-DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DBUILD_APPS=OFF -DBUILD_TESTING=OFF -DRTC_BUILD=ON -DENABLE_SVE=OFF -DENABLE_SVE2=OFF -DSVT_AV1_LTO=OFF -DEXCLUDE_HASH=ON -DCMAKE_OUTPUT_DIRECTORY=$BUILD_DIR/out/"
@@ -26,7 +28,7 @@ cd "$BUILD_DIR/build"
 if [ "$ARCH" = "arm64" ]; then
   PLATFORMDIR="$(xcode-select -p)/Platforms/iPhoneOS.platform"
   SYSROOT=$(ls -d $PLATFORMDIR/Developer/SDKs/iPhoneOS*.sdk | head -1)
-  export CFLAGS="-arch arm64 -miphoneos-version-min=13.0 -funwind-tables"
+  export CFLAGS="-arch arm64 -miphoneos-version-min=13.0 -funwind-tables $REPRO"
   export CXXFLAGS="$CFLAGS"
   # The NEON .S files are CMake's ASM language, which reads ASMFLAGS: without it they carry the SDK's own minimum OS.
   export ASMFLAGS="$CFLAGS"
@@ -36,7 +38,7 @@ if [ "$ARCH" = "arm64" ]; then
 elif [ "$ARCH" = "sim_arm64" ]; then
   PLATFORMDIR="$(xcode-select -p)/Platforms/iPhoneSimulator.platform"
   SYSROOT=$(ls -d $PLATFORMDIR/Developer/SDKs/iPhoneSimulator*.sdk | head -1)
-  export CFLAGS="-arch arm64 --target=arm64-apple-ios13.0-simulator -miphonesimulator-version-min=13.0 -funwind-tables"
+  export CFLAGS="-arch arm64 --target=arm64-apple-ios13.0-simulator -miphonesimulator-version-min=13.0 -funwind-tables $REPRO"
   export CXXFLAGS="$CFLAGS"
   export ASMFLAGS="$CFLAGS"
   write_apple_toolchain
@@ -45,7 +47,7 @@ elif [ "$ARCH" = "sim_arm64" ]; then
 elif [ "$ARCH" = "macos_arm64" ]; then
   PLATFORMDIR="$(xcode-select -p)/Platforms/MacOSX.platform"
   SYSROOT=$(ls -d $PLATFORMDIR/Developer/SDKs/MacOSX*.sdk | head -1)
-  export CFLAGS="-arch arm64 --target=arm64-apple-macosx14.0 -mmacosx-version-min=14.0 -funwind-tables"
+  export CFLAGS="-arch arm64 --target=arm64-apple-macosx14.0 -mmacosx-version-min=14.0 -funwind-tables $REPRO"
   export CXXFLAGS="$CFLAGS"
   export ASMFLAGS="$CFLAGS"
   write_apple_toolchain
