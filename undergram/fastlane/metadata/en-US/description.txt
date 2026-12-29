@@ -1,6 +1,6 @@
-Minigram is an unofficial client for Telegram. It uses the Telegram API and is part of the Telegram ecosystem. It is not made by, affiliated with or endorsed by Telegram.
+Telegram without the news feed. Minigram is an unofficial client for Telegram that drops the News tab to keep the clear focus the Telegram app had before its recent update. It also moves Calls and Contacts off the tab bar: recent calls live in Settings, and your contacts are a tap away under the new-message button. Just Chats and Settings.
 
-It is Telegram's own open-source iOS app, trimmed. The News tab and its recommended feed are gone completely. Contacts and Calls leave the tab bar too, so it's just Chats and Settings; recent calls and contacts are still a tap away inside the app. Nothing is recommended to you, and nothing pulls you away from the people you came to talk to.
+Minigram uses the Telegram API and is part of the Telegram ecosystem. It is not made by, affiliated with or endorsed by Telegram. It is built from Telegram's own open-source iOS app.
 
 Everything else works as you know it:
 - Your chats, groups, channels and saved messages

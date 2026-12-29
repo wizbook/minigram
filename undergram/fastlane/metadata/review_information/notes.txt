@@ -4,6 +4,13 @@ Its own api_id comes from my.telegram.org, and it complies with the Telegram API
 
 The changes from the official app: the News tab and its recommended feed are removed, and the tab bar shows only Chats and Settings (contacts and recent calls stay reachable inside the app), for a quieter, chat-first experience.
 
+Why this app: Telegram's 13.x update added a News tab with no way to turn it off. Users asked for exactly this on Telegram's own repository: "Add an option to disable/hide News Tab" (github.com/TelegramMessenger/Telegram-iOS/issues/2496), opened Dec 3, 2026, with 75 upvotes and 23 comments and no option shipped. Examples from that thread:
+- "I use Telegram purely for chatting and have no interest in having a dedicated News tab."
+- "Was always a fan of telegram specifically because there is nothing there except what you decided to subscribe to."
+- "Please keep Contacts instead of News... Less is more!"
+- "News tab makes me harder to abstain from news which makes me anxious and steal my attention from things I want to focus on."
+The same request appears in other projects: Scrolless issue #221 ("Add an option to block the Telegram News tab") and NagramXF pull request #266 (a toggle to disable the News feed). Telegram publishes its app source and an open API so developers can build their own clients; Minigram answers this request in that spirit.
+
 Push notifications: Telegram sends them directly through APNs with this app's push certificate. Payloads are encrypted with the device's notification key, and the Notification Service extension decrypts them on device.
 
 Sign-in uses a Telegram phone number. Demo account: the phone number in the sign-in fields. Telegram sends the login code to that account's other session; email paul@wizbook.ai and we reply with the code within minutes.
